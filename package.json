@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "pnpm": "12.3.4",
+    "pnpm": "12.30.1",
     "node": ">=22.22.0 <23"
   },
   "scripts": {
@@ -80,10 +80,10 @@
     "lucide-react": "^1.61.0",
     "maxmind": "^5.0.7",
     "motion": "^12.43.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "next-intl": "4.13.4",
     "otplib": "^13.5.0",
-    "papaparse": "^5.7.0",
+    "papaparse": "^5.7.2",
     "prop-types": "^15.8.1",
     "punycode": "^2.3.1",
     "qrcode": "^1.5.4",
@@ -132,7 +132,7 @@
     "postcss-preset-env": "11.6.2",
     "prisma": "^7.10.1",
     "rollup": "^4.68.2",
-    "tar": "^7.5.23",
+    "tar": "^8.1.10",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.1.0",
@@ -140,7 +140,7 @@
     "zod-openapi": "^6.0.2"
   },
   "private": true,
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.30.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Friedrich-M/opentracker.git"

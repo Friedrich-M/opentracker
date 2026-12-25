@@ -3,8 +3,8 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
-import zlib from 'node:zlib';
-import { list } from 'tar';
+import { pipeline } from 'node:stream/promises';
+import { entries } from 'tar';
 
 if (process.env.SKIP_BUILD_GEO) {
   console.log('SKIP_BUILD_GEO is set. Skipping geo setup.');
@@ -75,9 +75,18 @@ const get = (url, redirects = 5) =>
       .on('error', reject);
   });
 
-// Download handler for compressed tar.gz files
-const downloadCompressed = url =>
-  get(url).then(res => res.pipe(zlib.createGunzip({})).pipe(list()));
+// Download handler for compressed tar.gz files: saves the databases inside.
+// tar detects and unpacks gzip itself.
+const downloadCompressed = async url => {
+  for await (const entry of entries(await get(url))) {
+    if (entry.path.endsWith('.mmdb')) {
+      const filename = path.join(dest, path.basename(entry.path));
+      await pipeline(entry.body, fs.createWriteStream(filename));
+
+      console.log('Saved geo database:', filename);
+    }
+  }
+};
 
 // Download handler for direct .mmdb files
 const downloadDirect = url =>
@@ -102,32 +111,7 @@ const downloadDirect = url =>
   );
 
 // Download one database, as a direct .mmdb file or a tar.gz archive
-const download = url => {
-  if (url.endsWith('.mmdb')) {
-    return downloadDirect(url);
-  }
-
-  return downloadCompressed(url).then(
-    res =>
-      new Promise((resolve, reject) => {
-        res.on('entry', entry => {
-          if (entry.path.endsWith('.mmdb')) {
-            const filename = path.join(dest, path.basename(entry.path));
-            entry.pipe(fs.createWriteStream(filename));
-
-            console.log('Saved geo database:', filename);
-          }
-        });
-
-        res.on('error', e => {
-          reject(e);
-        });
-        res.on('finish', () => {
-          resolve();
-        });
-      }),
-  );
-};
+const download = url => (url.endsWith('.mmdb') ? downloadDirect(url) : downloadCompressed(url));
 
 for (const database of databases) {
   try {

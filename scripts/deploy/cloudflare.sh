@@ -24,7 +24,7 @@ fi
 
 node scripts/checks/repository.mjs --staged
 
-PNPM="npx --yes pnpm@12.3.4"
+PNPM="npx --yes pnpm@12.30.1"
 
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT

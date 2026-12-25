@@ -13,7 +13,7 @@ Install the Node version in `.node-version` using your preferred [Node.js instal
 ```sh
 sudo apt update
 sudo apt install git nginx postgresql postgresql-contrib
-sudo npm install --global pnpm@12.3.4
+sudo npm install --global pnpm@12.30.1
 sudo systemctl enable --now postgresql nginx
 sudo useradd --system --create-home --home-dir /srv/opentracker --shell /usr/sbin/nologin opentracker
 sudo -u opentracker git clone https://github.com/Friedrich-M/opentracker.git /srv/opentracker/app

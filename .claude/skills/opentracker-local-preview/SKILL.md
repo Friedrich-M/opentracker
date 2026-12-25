@@ -5,7 +5,7 @@ description: Run the OpenTracker dashboard locally against a throwaway PostgreSQ
 
 # Local preview
 
-Nothing here touches production; never point these steps at a hosted database or use a real account's password. Use `npx --yes pnpm@12.3.4` if pnpm is not installed.
+Nothing here touches production; never point these steps at a hosted database or use a real account's password. Use `npx --yes pnpm@12.30.1` if pnpm is not installed.
 
 ## 0. A source-only copy outside cloud sync
 

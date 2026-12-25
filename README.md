@@ -53,7 +53,7 @@ A visit needs no cookie: the session id is a hash of the website, the visitor's 
 
 ## Requirements
 
-- Node.js as pinned in [.node-version](.node-version) and the pnpm version pinned in [package.json](package.json) (`npx --yes pnpm@12.3.4` works without a global install).
+- Node.js as pinned in [.node-version](.node-version) and the pnpm version pinned in [package.json](package.json) (`npx --yes pnpm@12.30.1` works without a global install).
 - PostgreSQL 14 or newer; CI runs against PostgreSQL 17. Local development can use the bundled embedded server instead.
 - Outbound network access during the build, for the GeoLite2 download.
 
